@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - SAMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>SAMS</h1>
+    <p>Student Academic Management System</p>
+
+    <div class="login-card" style="max-width: 900px;">
+
+        <h2>Admin Dashboard</h2>
+
+        <p>Welcome, Administrator!</p>
+
+        <p>Manage student information and academic records from one place.</p>
+
+    </div>
+
+    <h2>Management Services</h2>
+
+    <div class="login-container">
+
+        <!-- Student Management -->
+        <div class="login-card">
+
+            <h2>Student Management</h2>
+
+            <p>Add, view, edit and delete student information.</p>
+
+            <a href="/students">Manage Students</a>
+
+        </div>
+
+        <!-- Marks Management -->
+        <div class="login-card">
+
+            <h2>Marks Management</h2>
+
+            <p>Add and manage student marks and academic results.</p>
+
+            <a href="/marks">Manage Marks</a>
+
+        </div>
+
+        <!-- Attendance Management -->
+        <div class="login-card">
+
+            <h2>Attendance Management</h2>
+
+            <p>Record and view student attendance details.</p>
+
+            <a href="/attendance">Manage Attendance</a>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <a href="/logout">Logout</a>
+
+    <br><br>
+
+    <p>© 2026 SAMS | Administration Portal</p>
+
+</body>
+</html>

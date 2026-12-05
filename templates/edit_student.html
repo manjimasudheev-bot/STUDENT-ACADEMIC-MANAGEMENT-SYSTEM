@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student - SAMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Edit Student Details</h1>
+    <p>Update the student's information</p>
+
+    <div class="login-card" style="margin: 30px auto;">
+
+        <form method="POST">
+
+            <label>Student Name:</label><br>
+            <input type="text" name="name"
+                   value="{{ student.name }}" required>
+
+            <br><br>
+
+            <label>Student ID:</label><br>
+            <input type="text" name="student_id"
+                   value="{{ student.student_id }}" required>
+
+            <br><br>
+
+            <label>Course:</label><br>
+            <input type="text" name="course"
+                   value="{{ student.course }}" required>
+
+            <br><br>
+
+            <button type="submit">Save Changes</button>
+
+        </form>
+
+    </div>
+
+    <a href="/students">Back to Students</a>
+
+</body>
+</html>

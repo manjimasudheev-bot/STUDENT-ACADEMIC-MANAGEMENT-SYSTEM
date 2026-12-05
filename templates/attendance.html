@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monthly Attendance - SAMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .attendance-wrapper {
+            width: 92%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .selection-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+        }
+
+        .selection-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: end;
+        }
+
+        .selection-row > div {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .calendar-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+            margin-top: 25px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .weekday {
+            text-align: center;
+            font-weight: bold;
+            color: #285b96;
+            padding: 10px 2px;
+        }
+
+        .day-cell {
+            min-height: 90px;
+            background: #f3f6fa;
+            border-radius: 9px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .day-number {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .day-cell select {
+            width: 100%;
+            padding: 6px 2px;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .empty-cell {
+            min-height: 90px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .summary-box {
+            background: #f3f6fa;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .summary-box h2 {
+            margin: 5px 0;
+        }
+
+        .present-text {
+            color: #16834a;
+        }
+
+        .absent-text {
+            color: #d13b3b;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+            color: #555;
+        }
+
+        .save-button {
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .calendar-grid {
+                gap: 3px;
+            }
+
+            .day-cell {
+                min-height: 75px;
+                padding: 4px 2px;
+            }
+
+            .day-cell select {
+                font-size: 10px;
+            }
+
+            .summary {
+                gap: 7px;
+            }
+
+            .summary-box {
+                padding: 10px 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Attendance Management</h1>
+    <p>View and manage monthly student attendance</p>
+
+    <div class="attendance-wrapper">
+
+        <div class="selection-card">
+
+            <h2>Select Student and Month</h2>
+
+            <form method="GET" action="/attendance">
+
+                <div class="selection-row">
+
+                    <div>
+                        <label>Select Student:</label>
+
+                        <select name="student_id" required>
+                            {% for student in students %}
+                            <option value="{{ student.id }}"
+                                {% if selected_student_id|string == student.id|string %}
+                                selected
+                                {% endif %}>
+                                {{ student.name }} ({{ student.student_id }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Select Month:</label>
+
+                        <input type="month"
+                               name="month"
+                               value="{{ selected_month }}"
+                               required>
+                    </div>
+
+                    <div>
+                        <button type="submit">View Attendance</button>
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        {% if selected_student %}
+
+        <div class="calendar-card">
+
+            <h2>{{ selected_student.name }}</h2>
+
+            <p>
+                Student ID: {{ selected_student.student_id }}
+            </p>
+
+            <h3>
+                {{ selected_month }}
+                Attendance Calendar
+            </h3>
+
+            <form method="POST" action="/attendance">
+
+                <input type="hidden"
+                       name="student_id"
+                       value="{{ selected_student.id }}">
+
+                <input type="hidden"
+                       name="month"
+                       value="{{ selected_month }}">
+
+                <div class="calendar-grid">
+
+                    {% for weekday in
+                    ["Sunday", "Monday", "Tuesday", "Wednesday",
+                     "Thursday", "Friday", "Saturday"] %}
+                    <div class="weekday">
+                        {{ weekday[:3] }}
+                    </div>
+                    {% endfor %}
+
+                    {% for blank in range(first_weekday) %}
+                    <div class="empty-cell"></div>
+                    {% endfor %}
+
+                    {% for day in range(1, days_in_month + 1) %}
+
+                    <div class="day-cell">
+
+                        <div class="day-number">
+                            {{ day }}
+                        </div>
+
+                        <select name="day_{{ day }}">
+
+                            <option value=""
+                                {% if day not in attendance_map %}selected{% endif %}>
+                                —
+                            </option>
+
+                            <option value="Present"
+                                {% if attendance_map.get(day) == "Present" %}selected{% endif %}>
+                                Present
+                            </option>
+
+                            <option value="Absent"
+                                {% if attendance_map.get(day) == "Absent" %}selected{% endif %}>
+                                Absent
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="legend">
+                    <span class="present-text">● Present</span>
+                    <span class="absent-text">● Absent</span>
+                    <span>○ Not marked</span>
+                </div>
+
+                <button type="submit" class="save-button">
+                    Save Monthly Attendance
+                </button>
+
+            </form>
+
+            <div class="summary">
+
+                <div class="summary-box">
+                    <p>Present</p>
+                    <h2 class="present-text">
+                        {{ present_count }}
+                    </h2>
+                </div>
+
+                <div class="summary-box">
+                    <p>Absent</p>
+                    <h2 class="absent-text">
+                        {{ absent_count }}
+                    </h2>
+                </div>
+
+                <div class="summary-box">
+                    <p>Attendance</p>
+                    <h2>{{ percentage }}%</h2>
+                </div>
+
+            </div>
+
+            <p style="text-align:center; color:#777;">
+                Attendance is calculated using marked days only.
+            </p>
+
+        </div>
+
+        {% else %}
+
+        <div class="calendar-card">
+            <p>No students have been added yet.</p>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    <br>
+
+    <a href="/admin-dashboard">Back to Dashboard</a>
+
+</body>
+</html>

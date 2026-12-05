@@ -1,0 +1,143 @@
+/* GENERAL PAGE DESIGN */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #eaf1fa;
+    color: #26384d;
+    text-align: center;
+}
+
+/* HEADINGS */
+h1 {
+    color: #24599b;
+    font-size: 38px;
+    margin-top: 25px;
+}
+
+h2 {
+    color: #183b65;
+    margin-top: 30px;
+}
+
+h3 {
+    color: #294b70;
+}
+
+/* PARAGRAPHS */
+p {
+    color: #536477;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* DASHBOARD AND LOGIN CONTAINERS */
+.login-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 35px auto;
+    max-width: 1100px;
+}
+
+.login-card {
+    background: white;
+    padding: 30px;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 410px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* LINKS AND BUTTONS */
+a, button {
+    display: inline-block;
+    background: #24599b;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+a:hover, button:hover {
+    background: #183b65;
+}
+
+/* INPUTS AND SELECT BOXES */
+input, select {
+    width: 90%;
+    max-width: 350px;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccd6e2;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #3977bd;
+}
+
+/* TABLES */
+table {
+    border-collapse: collapse;
+    width: 90%;
+    max-width: 850px;
+    margin: 25px auto;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+th {
+    background: #24599b;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 13px;
+    border: 1px solid #dce4ee;
+}
+
+tr:nth-child(even) {
+    background: #f2f6fb;
+}
+
+/* FORM LABELS */
+label {
+    display: inline-block;
+    margin-top: 10px;
+    color: #294b70;
+    font-weight: bold;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .login-card {
+        padding: 20px;
+    }
+
+    table {
+        width: 100%;
+        font-size: 13px;
+    }
+}

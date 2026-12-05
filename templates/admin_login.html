@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login - SAMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>SAMS</h1>
+    <p>Student Academic Management System</p>
+
+    <div class="login-card">
+
+        <h2>Admin Login</h2>
+        <p>Welcome to the Administration Portal.</p>
+
+        <form method="POST" action="/admin-login">
+
+            <label>Admin Username</label><br>
+            <input type="text" name="username"
+                   placeholder="Enter Admin Username" required>
+
+            <br><br>
+
+            <label>Password</label><br>
+            <input type="password" name="password"
+                   placeholder="Enter Password" required>
+
+            <br><br>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <br>
+
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>

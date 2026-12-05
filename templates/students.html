@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management - SAMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Student Management</h1>
+    <p>Add and manage student records</p>
+
+    <div class="login-card" style="margin: 30px auto;">
+
+        <h2>Add New Student</h2>
+
+        <form method="POST" action="/students">
+
+            <label>Student Name:</label><br>
+            <input type="text" name="name" placeholder="Enter student name" required>
+
+            <br><br>
+
+            <label>Student ID:</label><br>
+            <input type="text" name="student_id" placeholder="Enter student ID" required>
+
+            <br><br>
+
+            <label>Course:</label><br>
+            <input type="text" name="course" placeholder="Enter course" required>
+
+            <br><br>
+
+            <button type="submit">Add Student</button>
+
+        </form>
+    </div>
+
+    <h2>Registered Students</h2>
+
+    <table border="1" align="center" cellpadding="12">
+
+        <tr>
+            <th>Student Name</th>
+            <th>Student ID</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student.name }}</td>
+            <td>{{ student.student_id }}</td>
+            <td>{{ student.course }}</td>
+
+            <td>
+                <a href="/edit-student/{{ student.id }}">Edit</a>
+
+                <form method="POST"
+                      action="/delete-student/{{ student.id }}"
+                      style="display:inline;">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+    <a href="/admin-dashboard">Back to Dashboard</a>
+
+</body>
+</html>
